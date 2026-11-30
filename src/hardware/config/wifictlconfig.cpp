@@ -146,6 +146,17 @@ bool wifictl_config_t::onDefault( void ) {
         }
     }
     /*
+     * the tried list is used by the scan handler: without a wificfg.json (first boot, erased flash)
+     * it was left NULL and the first scan without a known network crashed the watch
+     */
+    if ( networklist_tried == NULL ) {
+        networklist_tried = ( wifictl_networklist* )CALLOC( sizeof( wifictl_networklist ) * NETWORKLIST_ENTRYS, 1 );
+        if( !networklist_tried ) {
+            log_e("wifictl_networklist_tried calloc faild");
+            while(true);
+        }
+    }
+    /*
      * clean networklist
      */
     for ( int entry = 0 ; entry < NETWORKLIST_ENTRYS ; entry++ ) {
